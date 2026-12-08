@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>December Birthday Calendar</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #762642;
+      background: #47132e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 28px 18px;
+      background:
+        radial-gradient(ellipse at 50% 105%, #ff9fca 0, transparent 45%),
+        radial-gradient(circle at 16% 22%, #ffe8c5 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 17%, #fff1d2 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 78%, #fff1d2 0 1px, transparent 2px),
+        radial-gradient(circle at 24% 83%, #fff1d2 0 1px, transparent 2px),
+        linear-gradient(145deg, #43112d, #9b2457 54%, #d65382);
+      background-size: auto, 90px 90px, 130px 130px, 110px 110px, 150px 150px, auto;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: 0;
+      color: #ffe6c2;
+      pointer-events: none;
+      text-shadow: 0 0 14px #ffd6e5;
+    }
+
+    body::before {
+      top: 8%;
+      left: 8%;
+      content: "✧";
+      font-size: 42px;
+    }
+
+    body::after {
+      right: 9%;
+      bottom: 8%;
+      content: "✦";
+      font-size: 34px;
+    }
+
+    .calendar {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 540px);
+      padding: 30px;
+      border: 2px solid #e5b4a1;
+      border-radius: 32px;
+      background: linear-gradient(150deg, #fffafd, #fff0f6 58%, #fff4f0);
+      box-shadow: 0 22px 70px #2c091d80, inset 0 0 0 6px #ffffffa6;
+    }
+
+    .calendar::before {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #f0cbd9;
+      border-radius: 23px;
+      content: "";
+      pointer-events: none;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .photo-frame {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 5px solid #e8b6a4;
+      border-radius: 50%;
+      background: #ffe1ec;
+      box-shadow: 0 0 0 5px #fff, 0 4px 14px #b64c6a55;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .crown {
+      margin: 0 0 2px;
+      color: #b27b56;
+      font-size: 34px;
+      line-height: 1;
+      text-shadow: 0 0 12px #f4d98c;
+    }
+
+    .eyebrow {
+      margin: 7px 0 3px;
+      color: #b2577b;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    h1 {
+      margin: 0;
+      color: #8d234c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      text-shadow: 0 2px 0 white;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: #a64c71;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .weekdays,
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+      text-align: center;
+    }
+
+    .weekdays {
+      margin-bottom: 8px;
+      color: #962c57;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .date,
+    .empty {
+      aspect-ratio: 1;
+    }
+
+    .date {
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid #f2dce5;
+      border-radius: 50%;
+      background: #fffafd;
+      color: #71344f;
+      font-size: 0.95rem;
+    }
+
+    .birthday-date {
+      border-color: #f0c387;
+      background: linear-gradient(145deg, #ef6a91, #a91c4c);
+      color: white;
+      box-shadow: 0 0 14px #e8769c88, inset 0 0 0 2px #ffffff55;
+    }
+
+    .birthday-crown {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      z-index: 1;
+      color: #e3b94f;
+      font-size: 25px;
+      line-height: 1;
+      text-shadow: 0 1px 3px white, 0 0 7px #c34a6c;
+      transform: translateX(-50%);
+    }
+
+    .birthday-wish {
+      margin: 20px 0 0;
+      padding: 14px 12px;
+      border: 1px solid #f0c3ce;
+      border-radius: 18px;
+      background: linear-gradient(100deg, #fff0f4, #ffe2ec);
+      color: #9c244d;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
+      font-weight: 700;
+      box-shadow: 0 5px 16px #db70901f;
+    }
+
+    .wish-heart {
+      color: #e52658;
+      white-space: nowrap;
+    }
+
+    .magic-note {
+      margin: 18px 0 0;
+      color: #a64c71;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .calendar {
+        padding: 22px 14px;
+        border-radius: 26px;
+      }
+
+      .photo-frame {
+        width: 148px;
+        height: 148px;
+        margin-bottom: 12px;
+      }
+
+      header {
+        margin-bottom: 16px;
+      }
+
+      .crown {
+        font-size: 30px;
+      }
+
+      .weekdays {
+        font-size: 0.72rem;
+      }
+
+      .weekdays,
+      .days {
+        gap: 3px;
+      }
+
+      .birthday-wish {
+        margin-top: 14px;
+        padding: 12px 8px;
+      }
+
+      .magic-note {
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      body {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
+      .calendar {
+        padding-right: 11px;
+        padding-left: 11px;
+      }
+
+      .photo-frame {
+        width: 136px;
+        height: 136px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="calendar">
+    <header>
+      <div class="photo-frame">
+        <img src="./photo1.jpeg" alt="Birthday family photo">
+      </div>
+      <div class="crown" aria-hidden="true">♕</div>
+      <p class="eyebrow">A LITTLE BIRTHDAY MAGIC</p>
+      <h1>December 1990</h1>
+      <p class="subtitle">Once upon a December ✧</p>
+    </header>
+
+    <div class="weekdays" aria-hidden="true">
+      <span>Sun</span>
+      <span>Mon</span>
+      <span>Tue</span>
+      <span>Wed</span>
+      <span>Thu</span>
+      <span>Fri</span>
+      <span>Sat</span>
+    </div>
+    <div class="days" id="calendar-days" aria-label="December 1990 calendar dates"></div>
+    <p class="birthday-wish">
+      Happy bday, my dear beautiful soul
+      <span class="wish-heart" aria-hidden="true">♥♥</span>
+    </p>
+    <p class="magic-note">May your day sparkle with love, laughter &amp; magic ✨</p>
+  </main>
+
+  <script>
+    const daysContainer = document.getElementById("calendar-days");
+    const year = 1990;
+    const month = 11;
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let blank = 0; blank < firstWeekday; blank += 1) {
+      const empty = document.createElement("span");
+      empty.className = "empty";
+      empty.setAttribute("aria-hidden", "true");
+      daysContainer.appendChild(empty);
+    }
+
+    for (let date = 1; date <= daysInMonth; date += 1) {
+      const day = document.createElement("span");
+      day.className = "date";
+      day.textContent = date;
+      if (date === 14) {
+        day.classList.add("birthday-date");
+        day.setAttribute("aria-label", `December 14, ${year}, birthday`);
+        const crown = document.createElement("span");
+        crown.className = "birthday-crown";
+        crown.textContent = "♛";
+        crown.setAttribute("aria-hidden", "true");
+        day.appendChild(crown);
+      }
+      daysContainer.appendChild(day);
+    }
+  </script>
+</body>
+</html>
