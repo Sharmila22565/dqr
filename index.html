@@ -103,10 +103,10 @@
 
     .crown {
       margin: 0 0 2px;
-      color: #b27b56;
+      color: #c0c0c0;
       font-size: 34px;
       line-height: 1;
-      text-shadow: 0 0 12px #f4d98c;
+      text-shadow: 0 0 12px #ffffff, 0 1px 3px #8f98a3;
     }
 
     .eyebrow {
@@ -173,14 +173,15 @@
 
     .birthday-crown {
       position: absolute;
-      top: -8px;
+      top: 50%;
       left: 50%;
       z-index: 1;
-      color: #e3b94f;
-      font-size: 25px;
+      color: #c0c0c0;
+      font-size: 11px;
+      white-space: nowrap;
       line-height: 1;
-      text-shadow: 0 1px 3px white, 0 0 7px #c34a6c;
-      transform: translateX(-50%);
+      text-shadow: 0 1px 3px white, 0 0 7px #8f98a3;
+      transform: translate(-50%, -50%);
     }
 
     .birthday-wish {
@@ -279,7 +280,7 @@
       </div>
       <div class="crown" aria-hidden="true">♕</div>
       <p class="eyebrow">A LITTLE BIRTHDAY MAGIC</p>
-      <h1>December 1990</h1>
+      <h1>11/12/1990</h1>
       <p class="subtitle">Once upon a December ✧</p>
     </header>
 
@@ -298,9 +299,26 @@
       <span class="wish-heart" aria-hidden="true">♥♥</span>
     </p>
     <p class="magic-note">May your day sparkle with love, laughter &amp; magic ✨</p>
+    <audio id="birthday-music" loop autoplay preload="metadata">
+      <source src="./audio.mpeg" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
   </main>
 
   <script>
+    const birthdayMusic = document.getElementById("birthday-music");
+
+    birthdayMusic.play().catch(() => {
+      const startMusic = () => {
+        birthdayMusic.play();
+        document.removeEventListener("pointerdown", startMusic);
+        document.removeEventListener("keydown", startMusic);
+      };
+
+      document.addEventListener("pointerdown", startMusic);
+      document.addEventListener("keydown", startMusic);
+    });
+
     const daysContainer = document.getElementById("calendar-days");
     const year = 1990;
     const month = 11;
@@ -317,15 +335,16 @@
     for (let date = 1; date <= daysInMonth; date += 1) {
       const day = document.createElement("span");
       day.className = "date";
-      day.textContent = date;
-      if (date === 14) {
+      if (date === 11) {
         day.classList.add("birthday-date");
-        day.setAttribute("aria-label", `December 14, ${year}, birthday`);
+        day.setAttribute("aria-label", `December 11, ${year}, birthday`);
         const crown = document.createElement("span");
         crown.className = "birthday-crown";
-        crown.textContent = "♛";
+        crown.textContent = "°•. ♚ .•°";
         crown.setAttribute("aria-hidden", "true");
         day.appendChild(crown);
+      } else {
+        day.textContent = date;
       }
       daysContainer.appendChild(day);
     }
